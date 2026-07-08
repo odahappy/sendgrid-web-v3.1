@@ -1,0 +1,10 @@
+Ubuntu 服务器安装请优先看：UBUNTU_INSTALL_CN.md
+
+最简单命令：
+
+curl -fsSL https://raw.githubusercontent.com/odahappy/sendgrid-web-send_v3/main/install_ubuntu.sh | sudo bash
+
+说明：
+- 默认使用 Ubuntu 自带 docker.io + docker-compose-v2，避免 Docker 官方源 GPG 错误。
+- 安装完成后会输出后台密码，并保存到 /root/sendgrid_admin_install_info.txt。
+- 后台地址：http://服务器IP:8080

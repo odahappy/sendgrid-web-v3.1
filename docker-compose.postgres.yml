@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sendgrid-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sendgrid_admin}
+      POSTGRES_USER: ${POSTGRES_USER:-sendgrid}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: sendgrid-web-admin
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DB_ENGINE: postgres
+      DATABASE_URL: ${DATABASE_URL:-postgresql://sendgrid:change_me_strong_password@postgres:5432/sendgrid_admin}
+      WEB_EMBEDDED_WORKER: "false"
+      SERVER_HOST: ${SERVER_HOST:-0.0.0.0}
+      SERVER_PORT: ${SERVER_PORT:-8080}
+    command: sh -c "uvicorn app.main:app --host $${SERVER_HOST:-0.0.0.0} --port $${SERVER_PORT:-8080} --proxy-headers --forwarded-allow-ips='*'"
+    ports:
+      - "${SERVER_PORT:-8080}:${SERVER_PORT:-8080}"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${SERVER_PORT:-8080}/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build: .
+    container_name: sendgrid-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DB_ENGINE: postgres
+      DATABASE_URL: ${DATABASE_URL:-postgresql://sendgrid:change_me_strong_password@postgres:5432/sendgrid_admin}
+      WEB_EMBEDDED_WORKER: "false"
+    command: python -m app.worker_runner
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+
+volumes:
+  postgres_data:

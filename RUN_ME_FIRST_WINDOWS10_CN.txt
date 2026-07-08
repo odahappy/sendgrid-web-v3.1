@@ -1,0 +1,23 @@
+SendGrid Web Admin - Windows 10 CN 运行说明
+
+本版本已把所有 .bat 文件名改成英文，避免 Windows/压缩软件显示中文文件名乱码。
+
+首次运行：
+1. 解压整个 zip 到一个纯英文路径，例如：D:\sendgrid_web_admin
+2. 双击：01_INSTALL_AND_START_Windows10_CN.bat
+3. 浏览器打开：http://127.0.0.1:8080
+4. 登录账号：admin
+5. 密码会在安装窗口显示，也可以双击：03_SHOW_ADMIN_PASSWORD_Windows10_CN.bat
+
+常用脚本：
+01_INSTALL_AND_START_Windows10_CN.bat        一键安装并启动
+02_START_SERVER_Windows10_CN.bat             启动后台
+03_SHOW_ADMIN_PASSWORD_Windows10_CN.bat      查看后台密码
+04_RESET_ADMIN_PASSWORD_Windows10_CN.bat     重置后台密码
+05_CHECK_ENV_AND_PORT_Windows10_CN.bat       检查环境和端口
+06_REINSTALL_DEPENDENCIES_Windows10_CN.bat   重新安装依赖
+
+如果运行窗口内中文显示异常，不影响程序运行。优先使用英文文件名脚本。
+
+
+链接变量功能：HTML 正文中可使用 {{link}}。新建常规任务时可填写链接变量列表，每行一个链接，系统会按邮件顺序循环分配到每封邮件。

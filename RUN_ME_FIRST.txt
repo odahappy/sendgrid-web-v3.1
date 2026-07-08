@@ -1,0 +1,8 @@
+Quick start:
+1. Install dependencies.
+2. Start the web admin.
+3. Upload recipients into the merged recipient pool.
+4. Create a regular mail task.
+5. Start sending. Regular tasks send one by one with random 90ms-140ms intervals.
+
+This version removes the old 30-day warm-up plan and merges recipient pools.
